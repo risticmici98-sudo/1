@@ -214,20 +214,23 @@ p { margin: 0; }
 .hero-panel--vet { background: #e4f3d4; }
 .hero-panel--groom { background: var(--peach); }
 .hero-photo {
-  width: min(100%, 432px);
+  width: 100%;
+  aspect-ratio: 4 / 3;
   margin: 0 auto;
   border-radius: 20px;
   overflow: hidden;
-  background: rgba(255, 255, 255, .45);
+  background: #fff;
   box-shadow: 0 10px 24px rgba(20, 50, 28, .12);
   transition: transform .35s ease, box-shadow .35s ease;
 }
 .hero-photo img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
 }
+.hero-panel--products .hero-photo img { object-fit: contain; }
 .hero-panel:hover .hero-photo,
 .hero-panel:focus-within .hero-photo {
   transform: translateY(-6px);
@@ -238,7 +241,7 @@ p { margin: 0; }
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  width: min(100%, 432px);
+  width: 100%;
   margin: 0 auto;
   padding: 0;
   color: var(--green-ink);
@@ -339,38 +342,13 @@ main section[id] { scroll-margin-top: 96px; }
   margin-bottom: 8px;
 }
 
-.split {
-  display: grid;
-  gap: 18px;
-}
-.split img, .frame {
+.section-photo { margin: 0 0 18px; }
+.section-photo img {
   width: 100%;
-  height: 320px;
+  height: auto;
+  display: block;
   border-radius: 24px;
-  object-fit: cover;
-  object-position: center 62%;
   box-shadow: var(--shadow);
-}
-.frame { background: #ddd; overflow: hidden; }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-
-.gallery {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-.gallery figure { margin: 0; }
-.gallery img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 20px;
-  background: #efe8df;
-}
-.gallery figcaption {
-  margin-top: 6px;
-  font-size: 14px;
-  font-weight: 700;
 }
 
 .contact {
@@ -453,10 +431,7 @@ input:focus, select:focus, textarea:focus {
 
 @media (min-width: 700px) {
   .cards, .feature-grid, .note-grid { grid-template-columns: 1fr 1fr; }
-  .gallery { grid-template-columns: 1fr 1fr 1fr; }
-  .gallery img { height: 220px; }
   .contact-card { grid-template-columns: 1fr 1.1fr; }
-  .split { grid-template-columns: 1.1fr .9fr; align-items: center; }
 }
 
 @media (min-width: 980px) {
